@@ -14,7 +14,7 @@ void main() {
     map[value] = (map[value] ?? 0) + 1;
   }
 
-  var sorted = map.keys.toList()..sort((a, b) => map[b]! - map[a]!);
+  var sorted = map.keys.toList()..sort((a, b) => map[b]!.compareTo(map[a]!));
   var len = sorted.length;
   print(sorted[0] * sorted[1] * sorted[2]);
   print(sorted[len - 1] * sorted[len - 2] * sorted[len - 3]);
