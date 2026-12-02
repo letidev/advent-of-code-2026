@@ -40,7 +40,7 @@ void main() {
 
   input.forEach((next) {
     sum += getDist(curr, next);
-    instr[next] = instr[next]! + 1;
+    instr[next] = instr[next]! + 1; // for part 2
     curr = next;
   });
 
@@ -70,6 +70,7 @@ void main() {
       }
 
       if (next != null && instr[next]! > 0) {
+        // get 1 time from current to next and (n-1) times from next to itself
         sum += getDist(curr, next);
 
         if (instr[next]! - 1 > 0) {
