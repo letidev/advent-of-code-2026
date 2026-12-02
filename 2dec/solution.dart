@@ -1,26 +1,13 @@
 import 'dart:io';
 
-final String COLORS = "roygbv";
-final String WEIGHT = "rvgbyo";
-
 int getSum(List<String> input) => input
-    .map((curr) => COLORS.indexOf(curr))
+    .map((curr) => "roygbv".indexOf(curr))
     .fold(0, (sum, idx) => sum + 6 - (sum - idx) % 6);
 
 void main() {
-  List<String> input = File("input.txt")
-      .readAsStringSync()
-      .trim()
-      .split("")
-      .toList();
-
-  // part 1
-  print(getSum(input));
-
-  // part 2
+  List<String> input = File("input.txt").readAsStringSync().split("").toList();
+  print("part 1: ${getSum(input)}");
   print(
-    getSum(
-      input..sort((a, b) => WEIGHT.indexOf(a).compareTo(WEIGHT.indexOf(b))),
-    ),
+    "part 2: ${getSum(input..sort((a, b) => "rvgbyo".indexOf(a).compareTo("rvgbyo".indexOf(b))))}",
   );
 }
