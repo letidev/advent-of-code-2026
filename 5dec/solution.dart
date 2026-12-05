@@ -1,52 +1,26 @@
 import "dart:io";
 
-int app(String op, int value) {
-  return value * 10 + int.parse(op);
-}
-
-int mul(String op, int value) {
-  return value * int.parse(op.substring(1));
-}
-
-int div(String op, int value) {
-  return value ~/ int.parse(op.substring(1));
-}
-
-int replace(String op, int value) {
-  var arr = op.split("->");
-  return int.parse(value.toString().replaceAll(arr[0], arr[1]));
-}
-
-int oct(int value) {
-  return int.parse(value.toRadixString(8));
-}
-
-int bksp(int value) {
-  if (value < 10) {
-    return 0;
-  }
-  return value ~/ 10;
-}
-
 int calc(String op, value) {
   if (op == "bksp") {
-    return bksp(value);
+    return value ~/ 10;
   } else if (op == "oct") {
-    return oct(value);
+    return int.parse(value.toRadixString(8));
   } else if (op.contains("->")) {
-    return replace(op, value);
+    var arr = op.split("->");
+    return int.parse(value.toString().replaceAll(arr[0], arr[1]));
   } else if (op.contains("/")) {
-    return div(op, value);
+    return value ~/ int.parse(op.substring(1));
   } else if (op.contains("*")) {
-    return mul(op, value);
+    return value * int.parse(op.substring(1));
   } else {
-    return app(op, value);
+    return value * 10 + int.parse(op);
   }
 }
 
 Set<int> seen = {};
 List<String> ops = [];
 
+// part 1
 void iterate(int step, int value) {
   seen.add(value);
 
@@ -59,6 +33,20 @@ void iterate(int step, int value) {
   }
 }
 
+// part 2
+void iterate2(int value) {
+  if (seen.contains(value)) {
+    return;
+  }
+
+  seen.add(value);
+
+  for (var op in ops) {
+    int newvalue = calc(op, value);
+    iterate2(newvalue > 9999 ? value : newvalue);
+  }
+}
+
 void main() {
   ops = File("input.txt")
       .readAsStringSync()
@@ -67,5 +55,9 @@ void main() {
       .toList();
 
   iterate(0, 0);
+  print(seen.fold<int>(0, (sum, value) => sum + value));
+
+  seen.clear();
+  iterate2(0);
   print(seen.fold<int>(0, (sum, value) => sum + value));
 }
