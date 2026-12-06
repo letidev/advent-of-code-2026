@@ -1,14 +1,25 @@
+import "dart:collection";
 import "dart:io";
 
 Map<String, Set<String>> adj = {};
 
-void bfs(Map<String, int> dist, String node) {
-  for (var neighbour in adj[node]!) {
-    if (!dist.containsKey(neighbour) || dist[neighbour]! > dist[node]! + 1) {
-      dist[neighbour] = dist[node]! + 1;
-      bfs(dist, neighbour);
+Map<String, int> bfs(String src) {
+  Map<String, int> dist = {src: 0};
+  Queue<String> q = Queue();
+  q.add(src);
+
+  while (q.isNotEmpty) {
+    var curr = q.removeFirst();
+
+    for (var neighbor in adj[curr]!) {
+      if (!dist.containsKey(neighbor)) {
+        dist[neighbor] = dist[curr]! + 1;
+        q.add(neighbor);
+      }
     }
   }
+
+  return dist;
 }
 
 void main() {
@@ -44,8 +55,7 @@ void main() {
 
   for (var key in adj.keys) {
     if (adj[key]!.length == 4) {
-      Map<String, int> dist = {key: 0};
-      bfs(dist, key);
+      var dist = bfs(key);
 
       if (dist[corners[0]] == dist[corners[1]] &&
           dist[corners[1]] == dist[corners[2]] &&
